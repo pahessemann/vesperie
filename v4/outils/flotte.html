@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vespérie · Les chantiers navals</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14212a;color:#f6f4ec;font:16px/1.45 system-ui;min-height:100svh;display:grid;place-items:center;padding:16px}main{max-width:710px;width:100%}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}b,small{font:500 14px/20px system-ui;color:#bfcbcf}figure{position:relative;margin:20px 0;border-radius:16px;overflow:hidden;background:#f8f6ef;color:#182f3a;box-shadow:0 8px 24px #0002}canvas{display:block;width:100%}section{padding:20px 24px}h1{font:500 clamp(32px,6vw,46px) Georgia;margin:4px 0 10px}p{margin:0;font-size:16px;max-width:490px}small{color:#66552f}button{border:1px solid #ffffff19;border-radius:8px;background:#22323b;font:500 14px system-ui;color:inherit;min-height:44px;padding:8px 16px;cursor:pointer}button[aria-pressed=true]{background:#f1c47b;color:#172734}nav{justify-content:start;flex-wrap:wrap}footer{margin-top:24px;color:#bfcbcf;font-size:13px}@media(max-width:500px){button{padding:8px}body{padding:12px}section{padding:16px}nav button{font-size:13px}}
+button:focus-visible{outline:2px solid #f1c47b;outline-offset:2px}button:hover{border-color:currentColor}</style><main><header><b>Vespérie · Marine</b><button id="taille" aria-pressed="false">Sur la carte</button></header>
+<figure><canvas width="1440" height="800" aria-label="Navire en mer"></canvas><section><small></small><h1></h1><p></p></section></figure>
+<nav></nav><footer>Chantiers navals de Brumeval<button id="pause">Figer</button></footer></main>
+<script>
+/*NAVIRES*/
+const fiches={
+cargo:['L’Aube-Large','Cargo mixte','Il échange du blé contre du bois, du fer ou de l’or. Sa grande cale peut aussi accueillir des troupes pour une traversée.'],
+croiseur:['Le Fer-de-Houle','Croiseur','Ses deux tourelles avant tiennent les corsaires à distance. En escorte, il protège le cargo pendant toute la rotation.'],
+corsaire:['Le Noroît','Corsaire','Une coque courte et une étrave relevée pour filer dans l’écume. Il guette les cargos au large d’un comptoir et rapporte sa prise au port.'],
+};
+const $=q=>document.querySelector(q), c=$('canvas').getContext('2d');
+let type,petit=false,pause=false,t=0;
+function choisir(k){
+ type=k in fiches && Object.hasOwn(fiches,k)?k:'cargo';
+ const [nom,role,texte]=fiches[type];
+ $('h1').textContent=nom;$('p').textContent=texte;
+ $('small').textContent='0'+(Object.keys(fiches).indexOf(type)+1)+'　 /　 '+role;
+ $('nav').innerHTML=Object.entries(fiches).map(([id,f])=>'<button aria-pressed="'+(type===id)+'" data-k="'+id+'">'+f[1]+'</button>').join('');
+ $('canvas').setAttribute('aria-label',nom+' en mer');
+}
+$('nav').onclick=e=>{if(e.target.dataset.k)location.hash=e.target.dataset.k};
+onhashchange=()=>choisir(location.hash.slice(1));onhashchange();
+$('#taille').onclick=e=>{petit=!petit;e.target.setAttribute('aria-pressed',petit);e.target.textContent=petit?'Agrandir':'Sur la carte'};
+$('#pause').onclick=e=>{pause=!pause;e.target.textContent=pause?'Animer':'Figer'};
+const f=(d,a)=>forme(c,d,a);
+function dessin(ms){
+ if(!pause)t=ms/1000;
+ c.setTransform(2,0,0,2,0,0);
+ const g=c.createLinearGradient(0,0,0,400);['#66c3cf','#b0e8da','#ffe4aa','#49bcba','#1a90a2','#14566d'].forEach((a,i)=>g.addColorStop([0,.31,.52,.53,.73,1][i],a));
+ c.fillStyle=g;c.fillRect(0,0,720,400);
+ disque(c,525,118,61,'#fff4bf');
+ f('M0 65H62L84 47L140 42L166 65H200L230 75H0ZM418 115L455 103L492 104L511 114H639L677 121H411Z','#fff7dbb8');
+ f('M0 177L83 143L152 161L245 124L340 181L402 177L465 151L527 183L624 125L720 143V213H0Z','#87b8b2');
+ f('M0 166L125 147L178 184L242 169L352 213H0ZM538 212L629 162L680 150L720 158V215Z','#568e90');
+ f('M570 203L607 175L709 148L720 160V215H542Z','#275766');
+ f('M602 188L624 162L687 151L720 133V162L668 169Z','#638656');
+ f('M634 169L640 100H657L665 163Z','#fff2c4');f('M653 102H657L665 163L655 166Z','#99a6a0');
+ f('M637 129H660L662 144H636ZM632 98L648 83L665 98Z','#b74e32');f('M637 98H660V115H637Z','#183a49');f('M641 101H655V111H641Z','#ffd373');
+ f('M644 101H648V111H644ZM632 114H664V118H632Z','#183a49');
+ for(let i=0;i<130;i++){const y=215+(i*79)%185,x=((i*193- t*(20+y-214)*.55)%850+850)%850-70;c.fillStyle=i%4?'#b4ffed55':'#fff6ca80';c.fillRect(x,y,10+(i*11)%53,1+(i%3));}
+ for(let i=0;i<4;i++){c.save();c.translate(313+i*40+Math.sin(.6*t+i)*15,40+i%3*13);c.scale(.7,.5+Math.sin(4*t+i)*.3);forme(c,'M-13 0Q-6 -1 0 6Q5 -1 13 0',null,'#244353',2.4);c.restore()}
+ c.translate(361,petit?274:301);
+ const scale=petit?55*720/($('canvas').clientWidth*180):3.1;c.scale(scale,scale);
+ c.fillStyle='#06374c88';c.beginPath();c.ellipse(0,5,82,6,0,0,7);c.fill();
+ navire(c,type,'#3069a4',t);
+ requestAnimationFrame(dessin);
+}
+dessin(0);
+</script></html>

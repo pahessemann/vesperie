@@ -1,0 +1,68 @@
+/* Choix de la campagne */
+#accueil{height:100%;overflow:auto;background:var(--fond)}
+#entree{min-height:100%;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(440px,1fr);align-items:center}
+.paysage{position:relative;align-self:stretch;isolation:isolate;overflow:hidden}
+#panorama{position:absolute;inset:0;width:100%;height:100%}
+.paysage::after{content:"";position:absolute;inset:0;background:linear-gradient(#101e29cc,transparent 58%,var(--fond));pointer-events:none}
+.titre{position:absolute;z-index:1;top:10%;width:100%;text-align:center;padding:0 12px}
+.titre h1{font:400 clamp(56px,8vw,112px)/1.08 Georgia,serif;color:#fff9e9}
+.titre p{font-size:16px;margin-top:8px;color:#fff9e9}
+.affiche{width:min(86%,512px);margin:auto;padding:40px 0}
+.affiche h2{font:400 clamp(28px,2.4vw,36px)/1.16 Georgia,serif;margin:4px 0 16px}
+.surtitre{color:var(--or);font-size:14px;font-weight:500}
+.affiche fieldset{border:0;margin:20px 0;padding:0;min-width:0}
+.affiche legend{font-weight:500;margin-bottom:8px;padding:0}
+.royaumes,.difficultes{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.choix{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:8px 0;min-height:44px;background:var(--surface);color:var(--doux);border:1px solid var(--ligne);font-weight:500}
+.choix input{appearance:none;opacity:0;position:absolute;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.choix:has(:focus-visible){outline:2px solid var(--texte);outline-offset:2px}
+.choix:has(:checked){color:var(--or);border-color:var(--or);background:#373632}
+.royaumes .choix{flex-direction:column;font-size:13px;padding:12px 0}
+.blason{width:40px;flex:none}
+.choix .blason{width:min(68%,56px)}
+.identite,.base,.base span,.reprise{display:flex;align-items:center;gap:8px}
+.identite{margin-top:8px;font-size:13px}
+.identite span,.base,.reprise small{color:var(--doux)}
+.identite span{margin-left:auto}
+.difficultes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.niveau{display:flex;align-items:end;gap:2px}
+.niveau i{width:3px;height:6px;background:currentColor;border-radius:1px}
+.niveau i:nth-child(2){height:10px}.niveau i:nth-child(3){height:14px}
+.affiche .lancer,.affiche .continuer{width:100%;min-height:52px;font-size:16px}
+.reprise{gap:12px;margin:16px 0}
+.reprise .blason{width:48px}
+.reprise small{display:block;margin-top:4px}
+.autre{margin-top:12px;border-block:1px solid var(--ligne);padding-bottom:4px}
+.autre summary{padding:12px 0;min-height:48px;font-weight:500}
+.base{justify-content:space-between;margin-top:4px;font-size:13px}
+#attente{color:var(--or);text-align:center}
+@media (max-width:760px) and (orientation:portrait),(max-width:590px){
+ #entree{display:flex;flex-direction:column}
+ .paysage{flex:1 0 clamp(184px,33dvh,360px);width:100%}
+ #panorama{height:135%;top:-14%}
+ .paysage::after{background:linear-gradient(#12202cf0,rgba(18,32,44,.68) 34%,transparent 61%,var(--fond))}
+ .titre{top:max(env(safe-area-inset-top),8%)}
+ .titre h1{font-size:clamp(36px,12vw,60px)}
+ .titre p{font-size:14px;margin-top:4px}
+ .affiche{width:100%;max-width:512px;padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+ .affiche fieldset{margin:16px 0}
+ .affiche h2{font-size:26px}
+ .royaumes{gap:4px}
+ .royaumes .choix{padding:8px 0;font-size:clamp(11px,3vw,13px)}
+ .difficultes .choix{font-size:13px;gap:4px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:591px){
+ #entree{grid-template-columns:1fr minmax(360px,52%)}
+ .paysage{height:100dvh;position:sticky;top:0}
+ .titre h1{font-size:6vw}
+ .titre p{font-size:13px}
+ .affiche{padding:12px 0;width:92%;padding-right:env(safe-area-inset-right)}
+ .affiche h2{font-size:24px;margin:0 0 8px}
+ .surtitre{display:none}
+ .affiche fieldset{margin:8px 0}
+ .affiche legend{margin-bottom:4px;font-size:13px}
+ .affiche .note,.identite{margin-top:4px;font-size:12px}
+ .royaumes .choix{padding:4px 0;gap:4px;font-size:12px}
+ .choix .blason{width:32px}
+ .affiche .lancer{min-height:44px}
+}

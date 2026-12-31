@@ -1,0 +1,17 @@
+.raccourcis{display:flex;gap:4px;margin:12px 0 0}
+.raccourcis button{padding:8px 0;flex:1 1 0;flex-direction:column;gap:8px;font-size:13px}
+.tiroir{margin:8px 0;border-block:1px solid var(--ligne);padding:0 8px}
+.tiroir[open]{padding-bottom:12px}
+.tiroir summary{min-height:48px;display:flex;align-items:center;font-weight:500;gap:8px}
+.tiroir summary::after{content:'';border:solid var(--doux);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:8px;height:8px;margin-left:auto}
+.tiroir[open] summary::after{transform:rotate(225deg)}
+.tiroir summary small{margin-left:auto;font-weight:500;white-space:nowrap}
+.tiroir summary:has(small)::after{margin:0 2px}
+.tiroir p{font-size:13px}
+.equipe{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--or);font-weight:500;font-size:13px}
+.equipe button{margin-left:auto;font-size:12px}
+.encours progress{display:block;width:100%;margin-top:4px;accent-color:var(--or)}
+.entete .nom{min-width:0}
+.entete .nom h2{text-wrap:balance}
+.entete .poignee+button.discret{margin-left:-8px}
+#panneau .actions:empty,#centre .outils[open]~.bascule{display:none}

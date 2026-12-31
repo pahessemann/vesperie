@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vespérie · Revue des troupes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14212a;color:#f6f4ec;font:15px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(980px,94%);padding:32px 0} header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}small{font-size:14px;color:#bfcbcf;font-weight:500}h1{font:normal clamp(30px,5vw,50px)/1.14 Georgia;margin:4px 0 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px;margin:24px 0}
+article{border:1px solid #ffffff24;border-radius:16px;background:#22323b;overflow:hidden}canvas{width:100%;display:block}
+article div{padding:16px 20px 20px}h2{font:400 24px/28px Georgia,serif;margin:4px 0 8px}p{margin:0;color:#bfcbcf}button{border:1px solid #ffffff19;background:#22323b;border-radius:8px;color:#f6f4ec;min-height:44px;padding:8px 16px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#102431;background:#f1c47b}footer{font-size:13px;color:#aac0c6}strong{color:#f1c47b}button:focus-visible{outline:2px solid #ffdc84}
+</style></head>
+<body><main><header><div><small>Vespérie · Armée de terre</small><h1>Revue des troupes</h1></div><button id="mode" aria-pressed="false">Taille sur la carte</button></header>
+<section></section><footer><span>Les couleurs de <strong>Brumeval</strong>　·　Illustrations du jeu</span><button id="anim">Figer les figurines</button></footer></main>
+<script type="module">
+/*UNITS*/
+const liste=[
+['Semi-chenillé','Mobilité','Roues à l’avant, chenilles à l’arrière. Intercepte les chars lourds.'],
+['Char lourd','Rupture','Ouvre une brèche dans les remparts. À escorter contre les semi-chenillés.'],
+['Fantassin','Ligne','Tient le terrain et protège la colonne des semi-chenillés.'],
+['Ingénieur','Génie','Reste sur place pour construire les défenses et les bâtiments des villes.'],
+['Parachutiste','Aéroporté','Décolle d’un aérodrome et saute à proximité de sa cible.'],
+['Général','Commandement','Dirige une seule armée à la fois et progresse au fil des victoires.'],
+];
+const scene=document.querySelector('section');
+const cartes=liste.map(([nom,role,d],i)=>{
+ const art=document.createElement('article');
+ art.innerHTML='<canvas aria-label="'+nom+'" width="720" height="376"></canvas><div><small>0'+(i+1)+'　/　'+role+'</small><h2>'+nom+'</h2><p>'+d+'</p></div>';scene.append(art);
+ return art.firstChild.getContext('2d');
+});
+let petit=false, run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
+function image(c,i){
+ c.save();c.scale(2,2);
+ const poly=(d,f)=>{c.fillStyle=f;c.fill(new Path2D(d))};
+ c.fillStyle='#87cdcc';c.fillRect(0,0,360,188);
+ poly('M0 74L72 22L89 38L98 31L135 68L260 60L319 18L360 54V159H0Z','#679d96');
+ poly('M38 47L72 22L87 36L74 33L69 39L62 36L55 43Z M292 37L319 18L343 40L316 30L314 35L307 31Z','#ecf6df');
+ poly('M0 77Q118 40 242 80L360 52V139H0Z','#6d9d65');
+ for(let j=0;j<21;j++){
+   c.save();c.translate(390-(j*19+t*7)%410,83+(j%4)*4);let h=1+j%4*.25;c.scale(h,h);
+   poly('M-7 0L-3-7H-6L0-21L5-7H3L7 0Z','#367060');poly('M-6-7L0-21V-10L-2-7Z','#94b976');c.restore();
+ }
+ poly('M0 89Q206 102 360 70V188H0Z','#b5c976');
+ poly('M0 143Q177 97 360 119V146L0 179Z','#ecc47c');
+ poly('M0 171L360 132V145L0 180Z','#cfa366');
+ for(let j=0;j<26;j++){c.fillStyle=['#a4b651','#dce997','#8aac5e'][j%3];c.fillRect(395-(j*61+t*(j%2?54:90))%415,158+(j*13%30),10+j%5*4,2+j%3)}
+ c.translate(173,146);
+ const z=petit?(i<2?.55:1):i===4?2.95:i<2?3.2:4.7;c.scale(z,z);c.lineJoin='round';c.lineCap='round';
+ if(i<2) blinde(c,t*5,'#406ebe',i===1, t%4>3.84);
+ else if(i===4)voilePara(c,t*3,'#406ebe');
+ else soldat(c,Math.sin(t*7),'#406ebe',['infanterie','ingenieurs','','general'][i-2]);
+ c.restore();
+}
+const mode=document.querySelector('#mode'),anim=document.querySelector('#anim');
+function peindre(){cartes.forEach(image);anim.textContent=run?'Figer les figurines':'Animer les figurines'}
+function frame(ms){if(run&&ms-last>32){t+=Math.min(.1,(ms-last)/1000);last=ms;peindre()}if(run)requestAnimationFrame(frame)}
+mode.onclick=()=>{petit=!petit;mode.setAttribute('aria-pressed',String(petit));peindre()};
+anim.onclick=()=>{run=!run;peindre();if(run)requestAnimationFrame(frame)};
+peindre();if(run)requestAnimationFrame(frame);
+</script></body></html>

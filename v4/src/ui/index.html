@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2430">
+<title>Vespérie</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="accueil">
+
+  <div id="entree"></div>
+</main>
+<div id="jeu" hidden>
+  <canvas id="carte" role="img" aria-label="Carte de l’Occident et du Levant"></canvas>
+  <header id="barre"></header>
+  <nav id="quai" aria-label="Commandement"></nav>
+  <section id="armees" aria-label="Vos armées"></section>
+  <div id="centre"></div>
+  <div id="atlas">
+    <canvas id="mini" role="img" aria-label="Carte réduite"></canvas>
+    <div id="zoom"></div>
+  </div>
+  <section id="panneau" aria-label="Sélection" hidden></section>
+</div>
+<ul id="messages" aria-live="polite" aria-label="Messages"></ul>
+<div id="voile" role="status" hidden></div>
+<div id="panne" role="alert" hidden></div>
+<dialog id="boite" aria-label="Rapport"></dialog>
+<input type="file" id="fichier" accept=".json,application/json" aria-label="Fichier de sauvegarde" hidden>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>
