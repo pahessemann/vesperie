@@ -10,6 +10,7 @@ if (base) {
   if (!base.pathname.endsWith('/')) base.pathname += '/';
 }
 const racine = fileURLToPath(new URL('../../', import.meta.url));
+const campagne = fs.readFileSync(racine+'v4/dist/vesperie.html','utf8');
 const galerie = fs.readFileSync(racine+'v4/dist/apercus.html','utf8');
 const scenes = [...galerie.matchAll(/<a href="#([a-z]+)"><b>(\d+)<\/b>([^<]+)<\/a>/g)]
   .map(([,id,num,nom])=>({id,num,nom}));
@@ -31,6 +32,7 @@ const choix = {
 assert.deepEqual(scenes.map(s=>s.id),Object.keys(choix),'Vérifier la liste des scènes et leurs illustrations');
 const fichier = id => id === 'village' ? 'README.md' : 'galerie/'+id+'.md';
 const site = 'docs/index.html';
+const essais = 'docs/apercus.html';
 const visuel = id => 'galerie/'+id+'.svg';
 for(const id of ['vesperie', ...Object.keys(choix)]) assert.ok(fs.statSync(racine+visuel(id)).size>0);
 const lien = (href,texte) => '<a href="'+href+'">'+texte+'</a>';
@@ -38,7 +40,7 @@ const lien = (href,texte) => '<a href="'+href+'">'+texte+'</a>';
 function page(active) {
   const {id,nom,num}=active, [titre,texte]=choix[id];
   const rel = chemin => id==='village' ? chemin : chemin.startsWith('galerie/') ? chemin.slice(8) : '../'+chemin;
-  const url = base && new URL('#'+id,base).href;
+  const url = base && new URL('apercus.html#'+id,base).href;
   const image = '<img align="right" width="41%" src="'+rel(visuel(id))+'" alt="Illustration de la scène '+num+' · '+nom+'">';
   const jouer = url ? lien(url,'▶ Jouer à cette scène') : lien(rel(visuel(id)),'Agrandir l’illustration');
   const cellule = s => '<td width="219">'+(id===s.id ? '<strong>▸ '+s.num+' '+s.nom+'</strong>' : lien(rel(fichier(s.id)),s.num+' '+s.nom))+'</td>';
@@ -48,8 +50,9 @@ function page(active) {
     menu.push('<tr>'+cellule(scenes[i])+droite+'</tr>');
   }
   return [
-    '<p align="center">'+lien(url||rel('README.md'),'<img src="'+rel(visuel('vesperie'))+'" width="100%" alt="Vespérie · La guerre des cinq royaumes">')+'</p>',
+    '<p align="center">'+lien(base?.href||rel('README.md'),'<img src="'+rel(visuel('vesperie'))+'" width="100%" alt="Vespérie · La guerre des cinq royaumes">')+'</p>',
     '<p align="center">Jeu de conquête en temps réel · Solo contre quatre IA · 59 territoires · Sans achats</p>',
+    base ? '<p align="center"><strong>'+lien(base.href,'▶ Jouer à Vespérie')+'</strong> · Sauvegarde dans ce navigateur</p>' : '',
     '<p>'+lien(url||rel(visuel(id)),image)+'<strong>'+titre+'</strong></p>',
     '<p>'+texte+'</p>',
     '<p><strong>'+jouer+'</strong></p>',
@@ -62,13 +65,14 @@ function page(active) {
     '<details'+(url?'':' open')+'>',
     '<summary><strong>Jouer hors ligne</strong></summary>',
     '',
-    'Télécharge le fichier [index.html]('+rel(site)+') avec le bouton **Download raw file** de GitHub, puis ouvre-le dans ton navigateur. Les treize scènes sont incluses. Change de scène pour recommencer sans toucher à ta sauvegarde.',
+    'Télécharge [la campagne]('+rel(site)+') ou [les treize scènes d’essai]('+rel(essais)+') avec le bouton **Download raw file** de GitHub, puis ouvre le fichier dans ton navigateur. Les essais laissent ta sauvegarde intacte.',
     '',
     '</details>',
     ''
   ].join('\n');
 }
 fs.mkdirSync(racine+'docs',{recursive:true});
-fs.writeFileSync(racine+site,galerie);
+fs.writeFileSync(racine+site,campagne);
+fs.writeFileSync(racine+essais,galerie);
 for(const s of scenes)fs.writeFileSync(racine+fichier(s.id),page(s));
 console.log(scenes.length+' scènes · '+(base?.href??'hors ligne'));

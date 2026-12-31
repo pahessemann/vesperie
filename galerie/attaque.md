@@ -1,8 +1,9 @@
-<p align="center"><a href="../README.md"><img src="vesperie.svg" width="100%" alt="Vespérie · La guerre des cinq royaumes"></a></p>
+<p align="center"><a href="https://pahessemann.github.io/vesperie/"><img src="vesperie.svg" width="100%" alt="Vespérie · La guerre des cinq royaumes"></a></p>
 <p align="center">Jeu de conquête en temps réel · Solo contre quatre IA · 59 territoires · Sans achats</p>
-<p><a href="attaque.svg"><img align="right" width="41%" src="attaque.svg" alt="Illustration de la scène 04 · Assaut du col"></a><strong>Prendre le col de Frênechamp</strong></p>
+<p align="center"><strong><a href="https://pahessemann.github.io/vesperie/">▶ Jouer à Vespérie</a></strong> · Sauvegarde dans ce navigateur</p>
+<p><a href="https://pahessemann.github.io/vesperie/apercus.html#attaque"><img align="right" width="41%" src="attaque.svg" alt="Illustration de la scène 04 · Assaut du col"></a><strong>Prendre le col de Frênechamp</strong></p>
 <p>Vérifie la force de la colonne et ses provisions avant de confirmer l’assaut.</p>
-<p><strong><a href="attaque.svg">Agrandir l’illustration</a></strong></p>
+<p><strong><a href="https://pahessemann.github.io/vesperie/apercus.html#attaque">▶ Jouer à cette scène</a></strong></p>
 <table>
 <tr><td colspan="2"><strong>Aperçus mobiles</strong> · Choisis une scène</td></tr>
 <tr><td width="219"><a href="accueil.md">01 Royaumes</a></td><td width="219"><a href="cite.md">02 Formation</a></td></tr>
@@ -15,9 +16,9 @@
 </table>
 <br clear="all">
 
-<details open>
+<details>
 <summary><strong>Jouer hors ligne</strong></summary>
 
-Télécharge le fichier [index.html](../docs/index.html) avec le bouton **Download raw file** de GitHub, puis ouvre-le dans ton navigateur. Les treize scènes sont incluses. Change de scène pour recommencer sans toucher à ta sauvegarde.
+Télécharge [la campagne](../docs/index.html) ou [les treize scènes d’essai](../docs/apercus.html) avec le bouton **Download raw file** de GitHub, puis ouvre le fichier dans ton navigateur. Les essais laissent ta sauvegarde intacte.
 
 </details>
